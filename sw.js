@@ -1,7 +1,7 @@
 // This service worker handles only this app directory and known assets.
 const ROOT = self.registration.scope;
 const PREFIX = 'dqm4-family-builder:' + ROOT + ':';
-const CACHE = PREFIX + 'v0.1.1';
+const CACHE = PREFIX + 'v0.2.0';
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate', e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
